@@ -6,6 +6,13 @@
 <title>八字排盘</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23A63D2F'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='white' font-family='serif'%3E%E7%9B%98%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<!-- PWA · 添加到桌面（相对路径，适配 GitHub Pages /paipan/ 子路径） -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#A63D2F">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="排盘">
 </head>
 <body>
 <header class="topbar">
@@ -189,5 +196,17 @@
 <script src="js/engine/daYun.js"></script>
 <script src="js/engine/chart.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 注册 Service Worker：离线可排盘 + 满足「添加到桌面」的 PWA 条件。
+   🔑 用相对路径 'sw.js'：GitHub Pages 部署在 /paipan/ 子路径，
+   SW 的 scope 自动落在 /paipan/，不会误覆盖 drimednor.github.io 根域。 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) {
+      console.warn('SW 注册失败（不影响排盘功能）:', e);
+    });
+  });
+}
+</script>
 </body>
 </html>

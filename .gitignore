@@ -1,1 +1,6 @@
 ﻿_shots/
+_cdp_runtime/
+*.bak_20261127_pwa
+gen_icons.py
+verify_pwa.mjs
+verify_runtime.mjs
